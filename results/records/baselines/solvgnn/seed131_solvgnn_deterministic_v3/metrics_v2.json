@@ -1,0 +1,69 @@
+{
+  "aggregation_selected_on_validation": "mean",
+  "coverage": 0.9915966386554622,
+  "cpu_affinity_count": 16,
+  "device": "cpu",
+  "eligible_rows": 236,
+  "methods": {
+    "anchordelta": {
+      "eligible_test": {
+        "mae": 0.19460346896075129,
+        "mean_error": 0.01065645663097274,
+        "rmse": 0.33521308631239666
+      },
+      "full_test": {
+        "mae": 0.19574488382159386,
+        "mean_error": 0.009175603396729981,
+        "rmse": 0.33551664608282983
+      }
+    },
+    "solvgnn": {
+      "eligible_test": {
+        "mae": 0.35772058869654433,
+        "mean_error": -0.09175043020642253,
+        "rmse": 0.5126412506456358
+      },
+      "full_test": {
+        "mae": 0.3552811536008674,
+        "mean_error": -0.09041279791636027,
+        "rmse": 0.5105206071911718
+      }
+    },
+    "solvgnn_analytic": {
+      "eligible_test": {
+        "mae": 0.3406488104941331,
+        "mean_error": -0.12646268010086473,
+        "rmse": 0.5329711766461979
+      },
+      "full_test": {
+        "mae": 0.33835283571948477,
+        "mean_error": -0.12483334823185757,
+        "rmse": 0.5307634892403741
+      }
+    },
+    "solvgnn_analytic_safeguarded": {
+      "eligible_test": {
+        "mae": 0.3406488104941331,
+        "mean_error": -0.12646268010086478,
+        "rmse": 0.532971176646198
+      },
+      "full_test": {
+        "mae": 0.33835283571948477,
+        "mean_error": -0.12483334823185759,
+        "rmse": 0.5307634892403741
+      }
+    }
+  },
+  "missing": [],
+  "prediction_sha256": "b71c552a462c1c9d15d36f4495fc2a941f98e0b49e8e817fe97073ef03c95bb6",
+  "pure_analytic_formula": "b_t + aggregate(y_a - b_a)",
+  "required_files_present": true,
+  "safeguarded_blend_selected_on_validation": 1.0,
+  "sealed_prediction_sha256": "aa33c65683d86d5233e40d9352ed5abec38b7bc67581a2079c018b736431c29c",
+  "seed": 131,
+  "source_prediction_sha256": "6f3047f3b08c4e5b95e5198f685edea2039822f3a6a4073418d03f615687eaf7",
+  "source_run": "runs/baselines/solvgnn/seed131_solvgnn_deterministic_v3",
+  "status": "complete",
+  "test_targets_masked_during_graph_inference": true,
+  "threads": 16
+}

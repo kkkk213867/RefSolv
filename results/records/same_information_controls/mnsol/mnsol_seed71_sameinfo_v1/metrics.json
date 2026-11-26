@@ -1,0 +1,122 @@
+{
+  "anchordelta_beats_direct_condition": true,
+  "anchordelta_relative_gain_vs_direct_condition": 0.19987278883147697,
+  "cpu_affinity_count": 8,
+  "dataset": "MNSol",
+  "device": "cpu",
+  "gpu_visible": false,
+  "iterations": 300,
+  "methods": {
+    "analytic_transport": {
+      "coverage": 0.9840425531914894,
+      "eligible_base_metrics": {
+        "mae": 0.28947958145683833,
+        "mean_error": -0.007317853630638638,
+        "rmse": 0.42176690920805165
+      },
+      "eligible_metrics": {
+        "mae": 0.29492768686664084,
+        "mean_error": -0.03155335567724472,
+        "rmse": 0.4408149592026782
+      },
+      "eligible_rows": 185,
+      "frozen_validation_decision": {
+        "aggregation": "mean",
+        "blend": 1.0,
+        "eligible_rows": 329,
+        "validation_rmse": 2.6171822462568546
+      },
+      "full_test_metrics_with_base_fallback": {
+        "mae": 0.29631103836238654,
+        "mean_error": -0.029910167413376158,
+        "rmse": 0.4407451238844742
+      }
+    },
+    "anchordelta": {
+      "coverage": 0.9840425531914894,
+      "eligible_base_metrics": {
+        "mae": 0.28947958145683833,
+        "mean_error": -0.007317853630638638,
+        "rmse": 0.42176690920805165
+      },
+      "eligible_metrics": {
+        "mae": 0.23239027348775979,
+        "mean_error": -0.013791658369984371,
+        "rmse": 0.337467180827806
+      },
+      "eligible_rows": 185,
+      "frozen_validation_decision": {
+        "aggregation": "mean",
+        "blend": 0.5,
+        "eligible_rows": 329,
+        "validation_rmse": 2.6015617330647625
+      },
+      "full_test_metrics_with_base_fallback": {
+        "mae": 0.2347715624310408,
+        "mean_error": -0.012431901446125269,
+        "rmse": 0.3392728269062594
+      }
+    },
+    "direct_condition": {
+      "coverage": 0.9840425531914894,
+      "eligible_base_metrics": {
+        "mae": 0.28947958145683833,
+        "mean_error": -0.007317853630638638,
+        "rmse": 0.42176690920805165
+      },
+      "eligible_metrics": {
+        "mae": 0.28947958145683833,
+        "mean_error": -0.007317853630638638,
+        "rmse": 0.42176690920805165
+      },
+      "eligible_rows": 185,
+      "frozen_validation_decision": {
+        "aggregation": "mean",
+        "blend": 0.0,
+        "eligible_rows": 329,
+        "validation_rmse": 2.6631118294746754
+      },
+      "full_test_metrics_with_base_fallback": {
+        "mae": 0.2909498708048681,
+        "mean_error": -0.00606140210155633,
+        "rmse": 0.4220046807140131
+      }
+    },
+    "solvmate_adapted": {
+      "coverage": 0.9840425531914894,
+      "eligible_base_metrics": {
+        "mae": 0.28947958145683833,
+        "mean_error": -0.007317853630638638,
+        "rmse": 0.42176690920805165
+      },
+      "eligible_metrics": {
+        "mae": 0.23046396842781974,
+        "mean_error": -0.020245149100964147,
+        "rmse": 0.33574676829529343
+      },
+      "eligible_rows": 185,
+      "frozen_validation_decision": {
+        "aggregation": "mean",
+        "blend": 0.5,
+        "eligible_rows": 329,
+        "validation_rmse": 2.6014828056244275
+      },
+      "full_test_metrics_with_base_fallback": {
+        "mae": 0.23287599628163175,
+        "mean_error": -0.018782410942036216,
+        "rmse": 0.33758899177538876
+      }
+    }
+  },
+  "prediction_sha256": "7f9195343a8783e18acb512aff09f6c7e9cf77db0a3e216cf405786651e6d79b",
+  "protocol": "outer solvent-group 8:1:1; anchors only from train/validation solvents; identical pairs/features/model budget",
+  "seed": 71,
+  "selected_strong_base": "ensemble_catboost_extra_trees",
+  "solvmate_label": "task adaptation to free-energy regression, not reproduction of the original solubility ranking metric",
+  "source_sha256": "65a4d677fd58efbec00457772dcc9c1e3ec011daf42eae87f1ca219fbdc11467",
+  "status": "complete",
+  "test_rows": 188,
+  "threads": 8,
+  "trees": 300,
+  "validation_decisions_sha256": "0fcfe408702e9b0c1ef74df3a3d0f67150885e4b6db158a30b61df78bb2045b1"
+}

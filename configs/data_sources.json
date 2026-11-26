@@ -1,0 +1,36 @@
+{
+  "mnsol": {
+    "filename": "mnsol.csv",
+    "url": "https://raw.githubusercontent.com/invokerqwer/MMHNN/027c02e085316c985fb80adbae1d9932cf3d5ab2/MMHNN/data/data_solve_data_mnsol.csv",
+    "sha256": "65a4d677fd58efbec00457772dcc9c1e3ec011daf42eae87f1ca219fbdc11467",
+    "provenance": "Processed 2486-row MNSol-derived table released by MMHNN; this is not the full 3037-record MNSol release.",
+    "source_terms": "https://comp.chem.umn.edu/mnsol/",
+    "redistributed_here": false
+  },
+  "solvatum": {
+    "filename": "solvatum.sdf",
+    "url": "https://raw.githubusercontent.com/hille721/solvatum/711f195c6de5b64a1f62da8d8e525773841bf82a/solvatum/data/solvatum.sdf",
+    "sha256": "4ed8236e81a11030ebc09a8be0110b594afe8e235d8d27a9a05040982ccfe198",
+    "source_terms": "https://github.com/hille721/solvatum/blob/711f195c6de5b64a1f62da8d8e525773841bf82a/LICENSE",
+    "license": "CC-BY-SA-4.0",
+    "redistributed_here": false
+  },
+  "dgsolvdb1": {
+    "filename": "dgsolvdb1.csv",
+    "url": "https://raw.githubusercontent.com/jgethier/solvation-models/ea9ca4eb87bed00df1d8243c8ea0badaa26bdf34/dGSolvDB1_curated.csv",
+    "sha256": "f87471ba3adfa67f31e78d451f7b775e804b88011b34cc4bbf5d345ea38a873f",
+    "source_terms": "https://github.com/jgethier/solvation-models/blob/ea9ca4eb87bed00df1d8243c8ea0badaa26bdf34/LICENSE",
+    "provenance": "Curated experimental table from the solvation-models repository; the upstream software license does not supersede original experimental data terms.",
+    "redistributed_here": false
+  },
+  "combisolv": {
+    "filename": "CombiSolv-Exp.xlsx",
+    "url": "https://zenodo.org/api/records/5970538/files/SolProp_v1.2.zip/content",
+    "zip_member": "SolProp_v1.2/Data/CombiSolv-Exp.xlsx",
+    "sha256": "a68bb5ba4f120846f8250cb79f18afd6439cebba4e7d418f2e54ba38919d91b7",
+    "source_terms": "https://zenodo.org/records/5970538",
+    "license": "CC-BY-4.0 (SolProp collection); retain underlying experimental-source attribution",
+    "redistributed_here": false
+  }
+}
+

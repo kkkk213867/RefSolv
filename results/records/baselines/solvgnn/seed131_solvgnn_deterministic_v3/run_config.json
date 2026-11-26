@@ -1,0 +1,57 @@
+{
+  "batch_size": 50,
+  "checkpoint_interval": 5,
+  "cpu_affinity_count": 16,
+  "dataset": "MNSol-2486",
+  "device": "cpu",
+  "global_features": {
+    "solute": [
+      "molecular_volume",
+      "molar_refractivity"
+    ],
+    "solvent": [
+      "dielectric_constant",
+      "molecular_volume",
+      "molar_refractivity"
+    ]
+  },
+  "gpu_visible": false,
+  "max_epochs": 1000,
+  "official_commit": "4d4a6c4dc5e2227a936ee7293252c8821d48a479",
+  "official_source_modified": false,
+  "optimizer": {
+    "learning_rate": 0.0001,
+    "name": "Adam",
+    "weight_decay": 0.0
+  },
+  "patience": 150,
+  "performance_eligible": true,
+  "portability_adaptations": [
+    "unused DGL private import shim",
+    "unused xTB import shim because formal charges are used",
+    "hard-coded DGL graph cuda:0 transfers remain on CPU when CUDA is hidden",
+    "explicit per-call RDKit EmbedMolecule seeds for reproducible molecular-volume features"
+  ],
+  "pretrained_checkpoint_exclusion": "official checkpoint training set includes MNSol",
+  "pretrained_checkpoint_used": false,
+  "protocol": "frozen solvent-group 8:1:1; validation-selected epoch; final refit on train+validation; test labels evaluation-only",
+  "randomness": {
+    "final_refit_seed_offset": 1000000,
+    "python_numpy_torch_seed": 131,
+    "rdkit_graph_seed": 131
+  },
+  "released_train_args_sha256": "0eff6b655ff928e9a53171de0dae230acbfd0ff406c1b29f754c92842f3fa815",
+  "scheduler": {
+    "factor": 0.4,
+    "mode": "min",
+    "name": "ReduceLROnPlateau",
+    "patience": 50
+  },
+  "seed": 131,
+  "smoke": false,
+  "source_sha256": "65a4d677fd58efbec00457772dcc9c1e3ec011daf42eae87f1ca219fbdc11467",
+  "status": "running",
+  "test_targets_masked_during_graph_training": true,
+  "threads": 16,
+  "variant": "official released SolvGNN formal-charge + dielectric/volume/refractivity + cross-interaction-map architecture"
+}

@@ -1,0 +1,11 @@
+# Separate Python 3.10 environment for the recorded Uni-Mol2 extraction recipe.
+numpy==2.2.6
+pandas==2.3.3
+scikit-learn==1.7.2
+rdkit==2026.3.5
+torch==2.4.1
+unimol-tools==0.1.6
+huggingface-hub>=0.34
+psutil>=5.9,<8
+requests>=2.32,<3
+

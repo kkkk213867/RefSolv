@@ -1,0 +1,26 @@
+{
+  "status": "running",
+  "dataset": "Solv@TUM fixed three targets",
+  "threads": 4,
+  "trees": 300,
+  "cpu_affinity_count": 4,
+  "device": "cpu",
+  "gpu_visible": false,
+  "seeds": [
+    11,
+    22,
+    33,
+    44,
+    55
+  ],
+  "methods": [
+    "anchordelta",
+    "direct_condition",
+    "solvmate_adapted",
+    "analytic_transport"
+  ],
+  "frozen_reference_sha256": "b374de78371179ecad0e276b20b490dd11fad7e258e6ca8d5b237e871927aa22",
+  "protocol": "identical external rows and anchor records; ExtraTrees with identical budget; prediction frozen before label join",
+  "solvmate_label": "task adaptation to free-energy regression, not reproduction of the original solubility ranking metric",
+  "external_target_values_read_during_prediction": false
+}

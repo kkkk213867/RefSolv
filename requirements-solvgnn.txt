@@ -1,0 +1,14 @@
+# Use a separate Python 3.10 environment for the legacy SolvGNN comparator.
+numpy==1.26.4
+pandas==2.2.3
+scikit-learn==1.6.1
+rdkit==2024.9.6
+torch==2.2.1
+dgl==1.1.3
+PyYAML>=6,<7
+networkx>=2.8,<4
+scipy>=1.10,<1.14
+openbabel-wheel>=3.1.1.20,<4
+requests==2.32.3
+psutil>=5.9,<8
+

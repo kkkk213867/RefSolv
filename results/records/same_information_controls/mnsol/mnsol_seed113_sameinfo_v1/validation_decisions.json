@@ -1,0 +1,42 @@
+{
+  "decisions": {
+    "analytic_transport": {
+      "aggregation": "mean",
+      "blend": 0.0,
+      "eligible_rows": 110,
+      "validation_rmse": 0.3607645752111375
+    },
+    "anchordelta": {
+      "aggregation": "mean",
+      "blend": 0.75,
+      "eligible_rows": 110,
+      "validation_rmse": 0.3291616802356677
+    },
+    "direct_condition": {
+      "aggregation": "mean",
+      "blend": 0.75,
+      "eligible_rows": 110,
+      "validation_rmse": 0.34020877985659914
+    },
+    "solvmate_adapted": {
+      "aggregation": "mean",
+      "blend": 0.75,
+      "eligible_rows": 110,
+      "validation_rmse": 0.33176134726910683
+    }
+  },
+  "selected_strong_base": "extra_trees",
+  "status": "complete",
+  "test_rows_sealed": 198,
+  "train_rows": 2174,
+  "validation_rmse_by_base_candidate": {
+    "catboost": 0.4781409384536981,
+    "ensemble_all_trees": 0.40644996910122705,
+    "ensemble_catboost_extra_trees": 0.4000135483281174,
+    "extra_trees": 0.37427732555611504,
+    "hist_gradient": 0.4966870641760952,
+    "random_forest": 0.4246848785436039,
+    "ridge_10": 0.9827624958840562
+  },
+  "validation_rows": 114
+}

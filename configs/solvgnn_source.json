@@ -1,0 +1,86 @@
+{
+  "repository": "https://github.com/lowkc/solv_gnn",
+  "commit": "4d4a6c4dc5e2227a936ee7293252c8821d48a479",
+  "files": [
+    {
+      "path": "gnn/__init__.py",
+      "git_blob_sha1": "00e70d37cf2805a59d423c64066ad308a15601bb"
+    },
+    {
+      "path": "gnn/data/dataloader.py",
+      "git_blob_sha1": "68a2dcf5aef328b9972d8fb22930aceeafce8559"
+    },
+    {
+      "path": "gnn/data/dataset.py",
+      "git_blob_sha1": "7d01510c0ce1a0fe0a9e8b86706224e3b699e306"
+    },
+    {
+      "path": "gnn/data/featurizer.py",
+      "git_blob_sha1": "22f2b1e97a49621b03123cc6952d66ac05368ea7"
+    },
+    {
+      "path": "gnn/data/grapher.py",
+      "git_blob_sha1": "f576e766ec92f2019a3613bc25a9e648c6403d4f"
+    },
+    {
+      "path": "gnn/data/solvation.py",
+      "git_blob_sha1": "08e94601e3390af94d93c2f1646f10261da978e5"
+    },
+    {
+      "path": "gnn/data/transformers.py",
+      "git_blob_sha1": "22be0cc4eb826f275ec09a1fb7d62bfe747f7b8d"
+    },
+    {
+      "path": "gnn/layer/gatedconv.py",
+      "git_blob_sha1": "3701f82270f95d0eb7e09bf0731845be6c82bcc8"
+    },
+    {
+      "path": "gnn/layer/ginlayer.py",
+      "git_blob_sha1": "6acf77b869a52a12769c27fdba70d0aeaf9eb936"
+    },
+    {
+      "path": "gnn/layer/hgatconv.py",
+      "git_blob_sha1": "6fa62ebc618fba78a489e963ac57579854ab4c68"
+    },
+    {
+      "path": "gnn/layer/readout.py",
+      "git_blob_sha1": "1db60d9151808b70994fe6391e545e06bfd00548"
+    },
+    {
+      "path": "gnn/layer/utils.py",
+      "git_blob_sha1": "5dc7acfecaf6a29bc4387eb032410916cbbe696b"
+    },
+    {
+      "path": "gnn/model/gated_mol.py",
+      "git_blob_sha1": "f2feb84cf78a933cdfab14c58115eb9d90a85d3f"
+    },
+    {
+      "path": "gnn/model/gated_solv_network.py",
+      "git_blob_sha1": "71d5ba60e119c09cd32f3d68ebeecf93280bca9c"
+    },
+    {
+      "path": "gnn/model/metric.py",
+      "git_blob_sha1": "bffa95ea3c730441d9bca29334f292c97625515d"
+    },
+    {
+      "path": "gnn/prediction/load_model.py",
+      "git_blob_sha1": "a9d7a4fc5d7b8967cbc99761bd402d274a160f82"
+    },
+    {
+      "path": "gnn/prediction/prediction.py",
+      "git_blob_sha1": "41660f1170cb94e62536ec1cdb85429c55b3128f"
+    },
+    {
+      "path": "gnn/prediction/visualisation.py",
+      "git_blob_sha1": "2ef6c3860d18ffe80c8545e038cbb8aef20a4b75"
+    },
+    {
+      "path": "gnn/utils.py",
+      "git_blob_sha1": "b7a5e3f8e17c07035fac892fc95d723c873bbb70"
+    },
+    {
+      "path": "trained_models/random_split/38/train_args.yaml",
+      "git_blob_sha1": "fbf19a5b8312eb3549175b86b8d364d47a427b8f"
+    }
+  ]
+}

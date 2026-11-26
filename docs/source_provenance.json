@@ -1,0 +1,170 @@
+[
+  {
+    "file": "scripts/core_features.py",
+    "experiment_source_sha256": "742945115a3a72f68675c4516cbdf20e76e71210f1a6703e391678adc864e25d",
+    "portability_changes": "repository-relative locations; descriptive entrypoint names; tool discovery where required",
+    "scientific_recipe_changed": false
+  },
+  {
+    "file": "scripts/anchor_baselines.py",
+    "experiment_source_sha256": "d380af93b9ae9ac9a532964193ada350e39444c910d60737d08724c541f7d982",
+    "portability_changes": "repository-relative locations; descriptive entrypoint names; tool discovery where required",
+    "scientific_recipe_changed": false
+  },
+  {
+    "file": "scripts/structure_baselines.py",
+    "experiment_source_sha256": "f5c428412451cfd98239b65a09b069688cb32992d623b60e851bb836d9f0f9c1",
+    "portability_changes": "repository-relative locations; descriptive entrypoint names; tool discovery where required",
+    "scientific_recipe_changed": false
+  },
+  {
+    "file": "scripts/run_mnsol.py",
+    "experiment_source_sha256": "5356634d0258c7e85c94451b70698a24e4548ea63b770b5f261e9704cf75fd97",
+    "portability_changes": "repository-relative locations; descriptive entrypoint names; tool discovery where required",
+    "scientific_recipe_changed": false
+  },
+  {
+    "file": "scripts/run_solvatum.py",
+    "experiment_source_sha256": "ccc21ba2cd356d6f9fe819bea4e56d6539ae9bbf0a5fa6d93abae93f2347eff7",
+    "portability_changes": "repository-relative locations; descriptive entrypoint names; tool discovery where required",
+    "scientific_recipe_changed": false
+  },
+  {
+    "file": "scripts/solvatum_controls.py",
+    "experiment_source_sha256": "1c1c50730e929bde482aaa4031237d07ae90f36535bfa1e46b2b3915108f1562",
+    "portability_changes": "repository-relative locations; descriptive entrypoint names; tool discovery where required",
+    "scientific_recipe_changed": false
+  },
+  {
+    "file": "scripts/solvatum_baselines.py",
+    "experiment_source_sha256": "dd940da583938882a74305bf219134c85a7d4502e7c715dbfbdd216a6f6622a8",
+    "portability_changes": "repository-relative locations; descriptive entrypoint names; tool discovery where required",
+    "scientific_recipe_changed": false
+  },
+  {
+    "file": "scripts/prepare_solvatum_features.py",
+    "experiment_source_sha256": "244bfcc00ff6716e1e8d90c67b4450df305c8d3f4e1a047d086f8fd6de25d4ba",
+    "portability_changes": "repository-relative locations; descriptive entrypoint names; tool discovery where required",
+    "scientific_recipe_changed": false
+  },
+  {
+    "file": "scripts/score_solvatum.py",
+    "experiment_source_sha256": "1d7c68b572ecabacf8332583418c2c8ffd2626adec8249c32552548ac6d70fbe",
+    "portability_changes": "repository-relative locations; descriptive entrypoint names; tool discovery where required",
+    "scientific_recipe_changed": false
+  },
+  {
+    "file": "scripts/unlock_solvatum_labels.py",
+    "experiment_source_sha256": "d925de5a05a85d6a3cadea88b49551c79887952ebc026ae38cd9e79906deb404",
+    "portability_changes": "repository-relative locations; descriptive entrypoint names; tool discovery where required",
+    "scientific_recipe_changed": false
+  },
+  {
+    "file": "scripts/score_solvatum_baselines.py",
+    "experiment_source_sha256": "5a21c31983ae5af22473a192f88056da64defc4a4d375c66ea71994e577d5b81",
+    "portability_changes": "repository-relative locations; descriptive entrypoint names; tool discovery where required",
+    "scientific_recipe_changed": false
+  },
+  {
+    "file": "scripts/prepare_solvatum.py",
+    "experiment_source_sha256": "44f450339f1b07e1365ed9636871fec85a5038234319a772df71ca07ca9c61d8",
+    "portability_changes": "repository-relative locations; descriptive entrypoint names; tool discovery where required",
+    "scientific_recipe_changed": false
+  },
+  {
+    "file": "scripts/run_solvgnn.py",
+    "experiment_source_sha256": "0c264fbf5caee13d2f9fbb841dc7bf9727c9a589621ac6a380500e441dbd9fd2",
+    "portability_changes": "repository-relative locations; descriptive entrypoint names; tool discovery where required",
+    "scientific_recipe_changed": false
+  },
+  {
+    "file": "scripts/solvgnn_compatibility.py",
+    "experiment_source_sha256": "3e5d7d7edeebdb5936082dcad2faf275cc0ff6013df274f895532b74eda0ea27",
+    "portability_changes": "repository-relative locations; descriptive entrypoint names; tool discovery where required",
+    "scientific_recipe_changed": false
+  },
+  {
+    "file": "scripts/score_solvgnn.py",
+    "experiment_source_sha256": "c3ebcb8aeaed6c4cd1085957e506dfcd4dff13f218cd28f202364e79cf0a1dc3",
+    "portability_changes": "repository-relative locations; descriptive entrypoint names; tool discovery where required",
+    "scientific_recipe_changed": false
+  },
+  {
+    "file": "scripts/summarize_solvgnn.py",
+    "experiment_source_sha256": "2a18d0a7df7aebdefd04bd5edce0dd85f66fa6553e634152052ea289547a2741",
+    "portability_changes": "repository-relative locations; descriptive entrypoint names; tool discovery where required",
+    "scientific_recipe_changed": false
+  },
+  {
+    "file": "scripts/check_solvgnn_convergence.py",
+    "experiment_source_sha256": "ae015ae9fb6451c67f7f535487b1a543167cfe0cea94b7b1d1b825f09ac42993",
+    "portability_changes": "repository-relative locations; descriptive entrypoint names; tool discovery where required",
+    "scientific_recipe_changed": false
+  },
+  {
+    "file": "scripts/audit_reference_availability.py",
+    "experiment_source_sha256": "4dcc09c2527571cfb05f62e3d6f3397e8608ec56c27357ff75f9d54b09454318",
+    "portability_changes": "repository-relative locations; descriptive entrypoint names; tool discovery where required",
+    "scientific_recipe_changed": false
+  },
+  {
+    "file": "scripts/analyze_external_domains.py",
+    "experiment_source_sha256": "35847aa8a681d10df34a09a4ccc52ea14030ffe567c1ec22c8020d3905caf57c",
+    "portability_changes": "repository-relative locations; descriptive entrypoint names; tool discovery where required",
+    "scientific_recipe_changed": false
+  },
+  {
+    "file": "scripts/dgsolvdb1_data.py",
+    "experiment_source_sha256": "ace34ffed477c87f00a25a4acc4825e75ec0748a906448131f952cee483b72c2",
+    "portability_changes": "repository-relative locations; descriptive entrypoint names; tool discovery where required",
+    "scientific_recipe_changed": false
+  },
+  {
+    "file": "scripts/run_dgsolvdb1.py",
+    "experiment_source_sha256": "7c837415ecee5ff3d796437186a8f5cd9acfb68a761a01df1b2b24ea2071885c",
+    "portability_changes": "repository-relative locations; descriptive entrypoint names; tool discovery where required",
+    "scientific_recipe_changed": false
+  },
+  {
+    "file": "scripts/run_chemprop.py",
+    "experiment_source_sha256": "3f2c7d2074bcc4f1ace20cac730b89faffba2e3d0e72d5b46a0ae004f20f4687",
+    "portability_changes": "repository-relative locations; descriptive entrypoint names; tool discovery where required",
+    "scientific_recipe_changed": false
+  },
+  {
+    "file": "scripts/summarize_chemprop.py",
+    "experiment_source_sha256": "e33388f78e6d3b992b9f5af5cb679f10ba8a45e80cbf5a202a0a6a562ac0973b",
+    "portability_changes": "repository-relative locations; descriptive entrypoint names; tool discovery where required",
+    "scientific_recipe_changed": false
+  },
+  {
+    "file": "scripts/extract_unimol2.py",
+    "experiment_source_sha256": "0de1ea503b39f21d699c9edcb028245fcf312a6d8781681caceaaa5976db84dc",
+    "portability_changes": "repository-relative locations; descriptive entrypoint names; tool discovery where required",
+    "scientific_recipe_changed": false
+  },
+  {
+    "file": "scripts/extract_chemfm.py",
+    "experiment_source_sha256": "b4b4c85f8a2cd30e25bc1ac0a3d433371301a77ceb3848c9e976de75fa9845e1",
+    "portability_changes": "repository-relative locations; descriptive entrypoint names; tool discovery where required",
+    "scientific_recipe_changed": false
+  },
+  {
+    "file": "scripts/run_unimol2_head.py",
+    "experiment_source_sha256": "13d865c4a355ea36ce87db351dc18eede31f7a09a195f5ce151d9c265b1c9406",
+    "portability_changes": "repository-relative locations; descriptive entrypoint names; tool discovery where required",
+    "scientific_recipe_changed": false
+  },
+  {
+    "file": "scripts/run_chemfm_head.py",
+    "experiment_source_sha256": "67b2705065176580e3151f9266eb91f96e0686333d5fe268a34d0a3b2b374f67",
+    "portability_changes": "repository-relative locations; descriptive entrypoint names; tool discovery where required",
+    "scientific_recipe_changed": false
+  },
+  {
+    "file": "scripts/run_compsol.py",
+    "experiment_source_sha256": "c0d3d680c2287a9d5ae465e473f2057d434aa4bd16a7996397f2cbc859b5a7dd",
+    "portability_changes": "repository-relative locations; descriptive entrypoint names; tool discovery where required",
+    "scientific_recipe_changed": false
+  }
+]

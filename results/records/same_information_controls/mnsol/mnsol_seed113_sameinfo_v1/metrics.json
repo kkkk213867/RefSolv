@@ -1,0 +1,122 @@
+{
+  "anchordelta_beats_direct_condition": true,
+  "anchordelta_relative_gain_vs_direct_condition": 0.18307191264565403,
+  "cpu_affinity_count": 8,
+  "dataset": "MNSol",
+  "device": "cpu",
+  "gpu_visible": false,
+  "iterations": 300,
+  "methods": {
+    "analytic_transport": {
+      "coverage": 0.9949494949494949,
+      "eligible_base_metrics": {
+        "mae": 0.37087664974619206,
+        "mean_error": -0.18403121827411198,
+        "rmse": 0.66375789427179
+      },
+      "eligible_metrics": {
+        "mae": 0.37087664974619206,
+        "mean_error": -0.18403121827411198,
+        "rmse": 0.66375789427179
+      },
+      "eligible_rows": 197,
+      "frozen_validation_decision": {
+        "aggregation": "mean",
+        "blend": 0.0,
+        "eligible_rows": 110,
+        "validation_rmse": 0.3607645752111375
+      },
+      "full_test_metrics_with_base_fallback": {
+        "mae": 0.36917209595959516,
+        "mean_error": -0.18293320707070734,
+        "rmse": 0.6620838647541578
+      }
+    },
+    "anchordelta": {
+      "coverage": 0.9949494949494949,
+      "eligible_base_metrics": {
+        "mae": 0.37087664974619206,
+        "mean_error": -0.18403121827411198,
+        "rmse": 0.66375789427179
+      },
+      "eligible_metrics": {
+        "mae": 0.22747127202768985,
+        "mean_error": -0.11468678574877961,
+        "rmse": 0.42851036959318667
+      },
+      "eligible_rows": 197,
+      "frozen_validation_decision": {
+        "aggregation": "mean",
+        "blend": 0.75,
+        "eligible_rows": 110,
+        "validation_rmse": 0.3291616802356677
+      },
+      "full_test_metrics_with_base_fallback": {
+        "mae": 0.22649098782552987,
+        "mean_error": -0.11393899895206855,
+        "rmse": 0.4274334838078106
+      }
+    },
+    "direct_condition": {
+      "coverage": 0.9949494949494949,
+      "eligible_base_metrics": {
+        "mae": 0.37087664974619206,
+        "mean_error": -0.18403121827411198,
+        "rmse": 0.66375789427179
+      },
+      "eligible_metrics": {
+        "mae": 0.26587329016629285,
+        "mean_error": -0.13407483706191684,
+        "rmse": 0.5245386665317562
+      },
+      "eligible_rows": 197,
+      "frozen_validation_decision": {
+        "aggregation": "mean",
+        "blend": 0.75,
+        "eligible_rows": 110,
+        "validation_rmse": 0.34020877985659914
+      },
+      "full_test_metrics_with_base_fallback": {
+        "mae": 0.26469905637757424,
+        "mean_error": -0.13322913081412935,
+        "rmse": 0.5232177733344547
+      }
+    },
+    "solvmate_adapted": {
+      "coverage": 0.9949494949494949,
+      "eligible_base_metrics": {
+        "mae": 0.37087664974619206,
+        "mean_error": -0.18403121827411198,
+        "rmse": 0.66375789427179
+      },
+      "eligible_metrics": {
+        "mae": 0.22592594367696853,
+        "mean_error": -0.11425466705613427,
+        "rmse": 0.4196046059892127
+      },
+      "eligible_rows": 197,
+      "frozen_validation_decision": {
+        "aggregation": "mean",
+        "blend": 0.75,
+        "eligible_rows": 110,
+        "validation_rmse": 0.33176134726910683
+      },
+      "full_test_metrics_with_base_fallback": {
+        "mae": 0.22495346416344855,
+        "mean_error": -0.11350906267706284,
+        "rmse": 0.41855037764436365
+      }
+    }
+  },
+  "prediction_sha256": "e390317f4bed1b79dfecfc0aa4667a21dbdaca9433280cd40dd5a48d2dd6b284",
+  "protocol": "outer solvent-group 8:1:1; anchors only from train/validation solvents; identical pairs/features/model budget",
+  "seed": 113,
+  "selected_strong_base": "extra_trees",
+  "solvmate_label": "task adaptation to free-energy regression, not reproduction of the original solubility ranking metric",
+  "source_sha256": "65a4d677fd58efbec00457772dcc9c1e3ec011daf42eae87f1ca219fbdc11467",
+  "status": "complete",
+  "test_rows": 198,
+  "threads": 8,
+  "trees": 300,
+  "validation_decisions_sha256": "73396fc10513431a4079255a0771fc8de3184b0fb6b17b92d7dd64cc7b4982ce"
+}
