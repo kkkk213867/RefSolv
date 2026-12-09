@@ -68,8 +68,17 @@ splits. External values below score ensemble predictions on assisted queries.
 | Dataset and scope | Direct conditional | AnchorDelta | Paired difference | Analytical correction |
 | :--- | :---: | :---: | :---: | :---: |
 | MNSol, matched-information comparison | 0.5402 | 0.3616 | 0.3685 | 0.5814 |
+| MNSol, absolute-only refit | 0.4222 | 0.3438 | 0.3476 | 0.4570 |
 | Solv@TUM, any available reference | 1.1170 | 0.5906 | 0.5347 | 0.7897 |
 | dGsolvDB1, declared references | — | 1.7336 | — | 1.3594 |
+
+The original MNSol protocol has no cross-endpoint query/reference pairs because
+its absolute and relative solutes are disjoint. The absolute-only refit removes
+relative records from fitting and validation as well. AnchorDelta's mean RMSE
+improvement over Direct is 33.1% under the original protocol and 18.6% in the
+absolute-only refit; paired solute-cluster 95% intervals are 27.1–39.1% and
+10.4–25.6%, respectively. The strict refit favors AnchorDelta in four of five
+solvent partitions.
 
 The exact unrounded values, full-test fallback scores, standard deviations,
 per-split results, and external strata are under `results/`. Read the

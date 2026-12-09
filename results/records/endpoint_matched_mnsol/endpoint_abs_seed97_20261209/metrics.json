@@ -1,0 +1,124 @@
+{
+  "anchordelta_beats_direct_condition": true,
+  "anchordelta_relative_gain_vs_direct_condition": 0.18259906834665907,
+  "cpu_affinity_count": 8,
+  "dataset": "MNSol",
+  "device": "cpu",
+  "endpoint": "absolute",
+  "endpoint_assertion": true,
+  "gpu_visible": false,
+  "iterations": 300,
+  "methods": {
+    "analytic_transport": {
+      "coverage": 0.9819277108433735,
+      "eligible_base_metrics": {
+        "mae": 0.26759892212223585,
+        "mean_error": 0.10543100437618526,
+        "rmse": 0.39887689446014385
+      },
+      "eligible_metrics": {
+        "mae": 0.26261154897684386,
+        "mean_error": 0.10553051921766388,
+        "rmse": 0.39674524405220374
+      },
+      "eligible_rows": 163,
+      "frozen_validation_decision": {
+        "aggregation": "median",
+        "blend": 0.75,
+        "eligible_rows": 341,
+        "validation_rmse": 1.0197370952840767
+      },
+      "full_test_metrics_with_base_fallback": {
+        "mae": 0.2669058699306526,
+        "mean_error": 0.10679560669074112,
+        "rmse": 0.4000167628134876
+      }
+    },
+    "anchordelta": {
+      "coverage": 0.9819277108433735,
+      "eligible_base_metrics": {
+        "mae": 0.26759892212223585,
+        "mean_error": 0.10543100437618526,
+        "rmse": 0.39887689446014385
+      },
+      "eligible_metrics": {
+        "mae": 0.1944167924214085,
+        "mean_error": 0.05896019534854113,
+        "rmse": 0.32604234514671293
+      },
+      "eligible_rows": 163,
+      "frozen_validation_decision": {
+        "aggregation": "mean",
+        "blend": 1.0,
+        "eligible_rows": 341,
+        "validation_rmse": 0.8312961035203085
+      },
+      "full_test_metrics_with_base_fallback": {
+        "mae": 0.1999435487346528,
+        "mean_error": 0.061066915180698955,
+        "rmse": 0.3314118043905831
+      }
+    },
+    "direct_condition": {
+      "coverage": 0.9819277108433735,
+      "eligible_base_metrics": {
+        "mae": 0.26759892212223585,
+        "mean_error": 0.10543100437618526,
+        "rmse": 0.39887689446014385
+      },
+      "eligible_metrics": {
+        "mae": 0.26759892212223585,
+        "mean_error": 0.10543100437618526,
+        "rmse": 0.39887689446014385
+      },
+      "eligible_rows": 163,
+      "frozen_validation_decision": {
+        "aggregation": "mean",
+        "blend": 0.0,
+        "eligible_rows": 341,
+        "validation_rmse": 1.0281187728509464
+      },
+      "full_test_metrics_with_base_fallback": {
+        "mae": 0.271803109826429,
+        "mean_error": 0.10669789031025308,
+        "rmse": 0.40209295989576466
+      }
+    },
+    "solvmate_adapted": {
+      "coverage": 0.9819277108433735,
+      "eligible_base_metrics": {
+        "mae": 0.26759892212223585,
+        "mean_error": 0.10543100437618526,
+        "rmse": 0.39887689446014385
+      },
+      "eligible_metrics": {
+        "mae": 0.2005458355934731,
+        "mean_error": 0.051943930581970436,
+        "rmse": 0.3464900549303149
+      },
+      "eligible_rows": 163,
+      "frozen_validation_decision": {
+        "aggregation": "mean",
+        "blend": 1.0,
+        "eligible_rows": 341,
+        "validation_rmse": 0.8371997191912326
+      },
+      "full_test_metrics_with_base_fallback": {
+        "mae": 0.20596182606625843,
+        "mean_error": 0.054177450379789174,
+        "rmse": 0.3511936871186413
+      }
+    }
+  },
+  "prediction_sha256": "3afcf5fbe3e90537cd8b519dcc030b941755142d7cdc2b543c7d072e1811f2e5",
+  "protocol": "original outer solvent-group 8:1:1; absolute query/reference/fitting/validation rows only; identical pairs/features/model budget",
+  "seed": 97,
+  "selected_strong_base": "hist_gradient",
+  "solvmate_label": "task adaptation to free-energy regression, not reproduction of the original solubility ranking metric",
+  "source_sha256": "65a4d677fd58efbec00457772dcc9c1e3ec011daf42eae87f1ca219fbdc11467",
+  "status": "complete",
+  "test_rows": 166,
+  "threads": 8,
+  "trees": 300,
+  "validation_decisions_sha256": "28995073e0cc94e8ea68d3890ae00847a59c30d32ba7135ad617a4518176b691"
+}

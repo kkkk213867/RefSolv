@@ -31,6 +31,38 @@ def test_frozen_reference_availability():
             assert np.allclose(group.groupby("query_row").sample_weight.sum(), 1)
 
 
+def test_mnsol_endpoint_consistency_and_strict_outputs():
+    registry = pd.read_csv(ROOT / "splits/mnsol_endpoint_registry.csv").set_index("row_index")
+    assert len(registry) == 2486 and registry.index.is_unique
+    assert registry.endpoint_flag.value_counts().to_dict() == {0: 2369, 1: 117}
+    grouped = registry.groupby("solute_cluster").endpoint_flag.nunique()
+    assert len(grouped) == 427 and grouped.max() == 1
+    recorded = pd.read_csv(ROOT / "results/tables/endpoint_matched_mnsol/pair_counts.csv")
+    names = {"training": "train_pairs", "validation": "validation_references", "test": "test_references"}
+    for seed in (47, 71, 97, 113, 131):
+        pairs = pd.read_csv(ROOT / f"splits/mnsol_references_seed{seed}.csv.gz")
+        flags_q = registry.loc[pairs.query_row, "endpoint_flag"].to_numpy()
+        flags_a = registry.loc[pairs.reference_row, "endpoint_flag"].to_numpy()
+        assert (flags_q == flags_a).all()
+        assert (registry.loc[pairs.query_row, "solute_cluster"].to_numpy() ==
+                registry.loc[pairs.reference_row, "solute_cluster"].to_numpy()).all()
+        for source_stage, table_stage in names.items():
+            stage = pairs.stage.eq(source_stage).to_numpy()
+            record = recorded[(recorded.seed == seed) & (recorded.stage == table_stage)].iloc[0]
+            assert int(np.sum(stage & (flags_q == 0) & (flags_a == 0))) == record.absolute_absolute
+            assert int(np.sum(stage & (flags_q == 1) & (flags_a == 1))) == record.relative_relative
+            assert record.absolute_relative == record.relative_absolute == 0
+        tag = f"endpoint_abs_seed{seed}_20261209"
+        predictions = pd.read_csv(ROOT / f"results/predictions/endpoint_matched_mnsol/{tag}/predictions.csv.gz")
+        assert set(registry.loc[predictions.row_index, "endpoint_flag"]) == {0}
+        masks = [predictions[f"{name}_eligible"].to_numpy(dtype=bool)
+                 for name in ("anchordelta", "direct_condition", "solvmate_adapted", "analytic_transport")]
+        assert all(np.array_equal(masks[0], mask) for mask in masks[1:])
+        metrics = json.loads((ROOT / f"results/records/endpoint_matched_mnsol/{tag}/metrics.json").read_text())
+        assert metrics["status"] == "complete" and metrics["endpoint_assertion"] is True
+        assert masks[0].sum() == metrics["methods"]["anchordelta"]["eligible_rows"]
+
+
 def test_saved_records_and_error_budget():
     from verify_results import verify_records
     result = verify_records()

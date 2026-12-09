@@ -14,6 +14,14 @@ preconfirmed solvent-group splits. Sorted unique solvent identifiers are shuffle
 with NumPy's generator and assigned 80/10/10 groups to training/validation/test.
 The row assignments and reference pairs are under `splits/`.
 
+The [official MNSol manual](https://comp.chem.umn.edu/mnsol/mnsol_Manual_v2.0.1-2020.5.20.pdf)
+defines absolute endpoints as gas-to-liquid solvation and relative endpoints as
+water-to-organic transfer. The processed source has 337 absolute and 90 relative
+solute identities with no overlap. The original same-solute pair rule therefore
+creates zero cross-endpoint pairs. The index-only cluster/endpoint registry in
+`splits/mnsol_endpoint_registry.csv` allows this property to be checked without
+redistributing molecular structures or measurements.
+
 Training pairs use other training rows of the same solute. Validation queries use
 training references. After selection is frozen, the final fit uses training plus
 validation and test references come exclusively from that combined pool. A test
@@ -39,6 +47,28 @@ Ridge, random forest, ExtraTrees, histogram gradient boosting, CatBoost, and two
 fixed equal-weight ensembles. Exact settings and frozen choices are in code and
 `results/records/`. Five-split means use equal split weights; standard deviations
 are sample standard deviations. Shared observations across splits remain shared.
+
+### Absolute-only refit and cluster interval
+
+`run_mnsol_endpoint.py` retains the original five solvent splits and four method
+routes, then restricts training, validation, final fitting, test queries, and
+reference pools to absolute records. The structure model is selected again using
+absolute-only validation. The four conditional routes use the original tree
+settings, random-state offsets, sample weights, and ten aggregation/blend choices.
+On 866 assisted absolute split-query records, Direct and AnchorDelta mean RMSE are
+0.4222 and 0.3438 kcal/mol. They differ from the original mixed-fit scores even
+though both protocols have zero cross-endpoint pairs.
+
+For the paired interval, the sampling unit is a solute identity. Each of 10,000
+draws samples complete solute clusters with replacement and retains every query
+appearance of the selected solute across the five fixed partitions. The same draw
+is applied to Direct and AnchorDelta. RMSE is computed within each partition;
+the two five-partition mean RMSEs then give `100*(1-RMSE_delta/RMSE_direct)`.
+The original and absolute-only 95% percentile intervals are 27.05–39.10% and
+10.41–25.65%. They condition on frozen model predictions and partitions, not on
+retraining or new solvent splits. Relative-only test queries occur in only two
+partitions (7 and 5 records), with no relative validation queries in either;
+there is no independently selected five-partition relative-only estimate.
 
 ## SolvGNN
 

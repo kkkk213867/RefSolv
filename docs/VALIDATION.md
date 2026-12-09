@@ -21,6 +21,10 @@ Completed checks:
 | Real training agreement | Maximum RMSE difference from the original four-estimator seed-47 record was 2.22e-16; CSV byte equality was not asserted. |
 | Operational safety | Tests exercised timeout termination, checkpoint resume, device-identity rejection, output-path confinement, and reference-pool isolation. |
 | Unicode filesystem access | SDF loading was tested through a binary stream so filesystem encoding does not change the dataset content. |
+| MNSol endpoint consistency | The processed source has 337 absolute and 90 relative solutes with no overlap. All five split reference lists have zero absolute--relative and relative--absolute pairs. |
+| Absolute-only refit | All four matched routes were retrained on absolute-only fitting/validation records in the original five solvent splits. Direct/AnchorDelta mean assisted RMSE was 0.4222/0.3438 kcal/mol on 866 split-query records. |
+| Paired cluster interval | Ten thousand solute-cluster draws gave 27.05--39.10% for the original 33.06% gain and 10.41--25.65% for the strict absolute-only 18.58% gain. |
+| Endpoint task controls | The new training entrypoint passed CPU/device audit, exited 42 after an injected validation-stage fault, resumed with the same validation checkpoint, and exited 124 under a one-second deadline. |
 
 The release validation retrained one matched MNSol split. It did not rerun the
 entire benchmark matrix, the full SolvGNN training schedule, or optional GPU

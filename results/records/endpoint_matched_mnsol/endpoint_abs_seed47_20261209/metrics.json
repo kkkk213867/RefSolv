@@ -1,0 +1,124 @@
+{
+  "anchordelta_beats_direct_condition": true,
+  "anchordelta_relative_gain_vs_direct_condition": 0.19018691573115568,
+  "cpu_affinity_count": 8,
+  "dataset": "MNSol",
+  "device": "cpu",
+  "endpoint": "absolute",
+  "endpoint_assertion": true,
+  "gpu_visible": false,
+  "iterations": 300,
+  "methods": {
+    "analytic_transport": {
+      "coverage": 0.967741935483871,
+      "eligible_base_metrics": {
+        "mae": 0.33329192349365416,
+        "mean_error": 0.05567087418003336,
+        "rmse": 0.4508738969352765
+      },
+      "eligible_metrics": {
+        "mae": 0.3321264950314744,
+        "mean_error": 0.052829035844742016,
+        "rmse": 0.4455827587094324
+      },
+      "eligible_rows": 90,
+      "frozen_validation_decision": {
+        "aggregation": "median",
+        "blend": 0.25,
+        "eligible_rows": 252,
+        "validation_rmse": 0.47855821317129926
+      },
+      "full_test_metrics_with_base_fallback": {
+        "mae": 0.3312411311070271,
+        "mean_error": 0.060953267377931254,
+        "rmse": 0.4424063769081647
+      }
+    },
+    "anchordelta": {
+      "coverage": 0.967741935483871,
+      "eligible_base_metrics": {
+        "mae": 0.33329192349365416,
+        "mean_error": 0.05567087418003336,
+        "rmse": 0.4508738969352765
+      },
+      "eligible_metrics": {
+        "mae": 0.22048447400836768,
+        "mean_error": -0.021863972071714165,
+        "rmse": 0.34290516974601504
+      },
+      "eligible_rows": 90,
+      "frozen_validation_decision": {
+        "aggregation": "mean",
+        "blend": 1.0,
+        "eligible_rows": 252,
+        "validation_rmse": 0.4031899461983995
+      },
+      "full_test_metrics_with_base_fallback": {
+        "mae": 0.22320046560079487,
+        "mean_error": -0.01133028867025213,
+        "rmse": 0.34260031681728065
+      }
+    },
+    "direct_condition": {
+      "coverage": 0.967741935483871,
+      "eligible_base_metrics": {
+        "mae": 0.33329192349365416,
+        "mean_error": 0.05567087418003336,
+        "rmse": 0.4508738969352765
+      },
+      "eligible_metrics": {
+        "mae": 0.3067594108526338,
+        "mean_error": 0.04746344743338447,
+        "rmse": 0.42343742822532154
+      },
+      "eligible_rows": 90,
+      "frozen_validation_decision": {
+        "aggregation": "mean",
+        "blend": 0.25,
+        "eligible_rows": 252,
+        "validation_rmse": 0.47432689968829184
+      },
+      "full_test_metrics_with_base_fallback": {
+        "mae": 0.3066923399662137,
+        "mean_error": 0.05576076246371428,
+        "rmse": 0.42083186800892275
+      }
+    },
+    "solvmate_adapted": {
+      "coverage": 0.967741935483871,
+      "eligible_base_metrics": {
+        "mae": 0.33329192349365416,
+        "mean_error": 0.05567087418003336,
+        "rmse": 0.4508738969352765
+      },
+      "eligible_metrics": {
+        "mae": 0.22471274110391953,
+        "mean_error": -0.029388336988085465,
+        "rmse": 0.34476122782459845
+      },
+      "eligible_rows": 90,
+      "frozen_validation_decision": {
+        "aggregation": "mean",
+        "blend": 1.0,
+        "eligible_rows": 252,
+        "validation_rmse": 0.3982970576394383
+      },
+      "full_test_metrics_with_base_fallback": {
+        "mae": 0.2272923369835869,
+        "mean_error": -0.018611932137708228,
+        "rmse": 0.3443982481297362
+      }
+    }
+  },
+  "prediction_sha256": "5d3570df2933be321d2edac175c6fb3f0e4f76702ceda384d47ea943af9a8bb8",
+  "protocol": "original outer solvent-group 8:1:1; absolute query/reference/fitting/validation rows only; identical pairs/features/model budget",
+  "seed": 47,
+  "selected_strong_base": "ensemble_catboost_extra_trees",
+  "solvmate_label": "task adaptation to free-energy regression, not reproduction of the original solubility ranking metric",
+  "source_sha256": "65a4d677fd58efbec00457772dcc9c1e3ec011daf42eae87f1ca219fbdc11467",
+  "status": "complete",
+  "test_rows": 93,
+  "threads": 8,
+  "trees": 300,
+  "validation_decisions_sha256": "f1b82998dcae4edae971b8f5384afad76a3c71c317454ef199a5d5857f36004b"
+}

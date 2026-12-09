@@ -35,6 +35,8 @@ python scripts/verify_results.py --with-labels
 python scripts/verify_external_results.py
 python scripts/rebuild_tables.py --with-external-labels
 python scripts/analyze_error_budget.py
+python scripts/endpoint_counts.py
+python scripts/analyze_mnsol_endpoints.py
 python scripts/safe_run.py --threads 4 --timeout 600 -- analyze_external_domains.py --run-tag archived_external_analysis --bootstrap-samples 10000
 ```
 
@@ -68,6 +70,30 @@ fit. Completed predictions are reused after their hash is verified. A changed
 configuration is rejected. For an interrupted fit before validation is complete,
 that unfinished fitting stage is rerun; tree estimators are not checkpointed
 mid-tree. SolvGNN has epoch-level checkpoints.
+
+## Absolute-endpoint consistency check
+
+The index-only endpoint registry and stored reference pairs are checked by the
+pytest suite without raw data. After fetching the registered MNSol source,
+`endpoint_counts.py` reconstructs the four pair types and coverage for all five
+splits. `analyze_mnsol_endpoints.py` reconstructs both the original and strict
+absolute-only errors and the 10,000-draw paired solute-cluster intervals from
+prediction-only archives, checking them against the recorded tables. Outputs go
+under `runs/rebuilt_endpoint_results/`.
+
+To refit the strict absolute-only route on a Linux host, run five bounded tasks:
+
+```bash
+for seed in 47 71 97 113 131; do
+  python scripts/safe_run.py --threads 8 --timeout 900 -- run_mnsol_endpoint.py \
+    --seed "$seed" --run-tag "endpoint_abs_seed${seed}_reproduced"
+done
+```
+
+Reduce `--threads` on smaller machines. The original output records and
+measurement-free predictions are in `results/records/endpoint_matched_mnsol/`
+and `results/predictions/endpoint_matched_mnsol/`. Frozen endpoint counts, metrics,
+and bootstrap summaries are in `results/tables/endpoint_matched_mnsol/`.
 
 ## 3. Train SolvGNN and the matched correction
 

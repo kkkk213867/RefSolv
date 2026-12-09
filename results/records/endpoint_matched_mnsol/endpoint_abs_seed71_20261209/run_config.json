@@ -1,0 +1,21 @@
+{
+  "cpu_affinity_count": 8,
+  "dataset": "MNSol",
+  "device": "cpu",
+  "endpoint": "absolute",
+  "gpu_visible": false,
+  "iterations": 300,
+  "methods": [
+    "anchordelta",
+    "direct_condition",
+    "solvmate_adapted",
+    "analytic_transport"
+  ],
+  "protocol": "original outer solvent-group 8:1:1; absolute query/reference/fitting/validation rows only; identical pairs/features/model budget",
+  "seed": 71,
+  "solvmate_label": "task adaptation to free-energy regression, not reproduction of the original solubility ranking metric",
+  "source_sha256": "65a4d677fd58efbec00457772dcc9c1e3ec011daf42eae87f1ca219fbdc11467",
+  "status": "running",
+  "threads": 8,
+  "trees": 300
+}
