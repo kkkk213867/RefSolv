@@ -96,6 +96,8 @@ def main():
     parser.add_argument("--with-labels", action="store_true")
     args = parser.parse_args()
     result = verify_records()
+    from verify_oof_results import verify_saved
+    result.update(verify_saved(args.with_labels))
     result["files_hash_verified"] = verify_manifest()
     if args.with_labels:
         result["mnsol_prediction_endpoints_verified"] = verify_prediction_labels()

@@ -5,6 +5,7 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 from verify_results import verify_records
+from verify_oof_results import verify_saved
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -14,6 +15,7 @@ def main():
     parser.add_argument("--with-external-labels", action="store_true")
     args = parser.parse_args()
     verify_records()
+    verify_saved()
     directory = ROOT / "runs/rebuilt_tables"
     directory.mkdir(parents=True, exist_ok=True)
     rows = []
@@ -27,7 +29,18 @@ def main():
     frame = pd.DataFrame(rows)
     frame.to_csv(directory / "mnsol_per_split.csv", index=False)
     frame.groupby("method").agg({"rmse": ["mean", "std"], "mae": ["mean", "std"],
-                                 "full_rmse": ["mean", "std"], "coverage": "mean"}).to_csv(directory / "mnsol_summary.csv")
+                                 "full_rmse": ["mean", "std"], "coverage": "mean"}).to_csv(directory / "mnsol_legacy_in_sample_summary.csv")
+    for name in ("mnsol_tree", "solvgnn"):
+        per_split = pd.read_csv(ROOT / f"results/tables/oof_analytical/{name}_per_split.csv")
+        names = ("anchordelta", "analytical_oof") if name == "mnsol_tree" else ("anchordelta", "solvgnn_base", "analytical_oof")
+        rebuilt = []
+        for method in names:
+            rebuilt.append({"method": method, "splits": len(per_split),
+                            "rmse_mean": per_split[f"{method}_rmse"].mean(),
+                            "rmse_sd": per_split[f"{method}_rmse"].std(ddof=1),
+                            "mae_mean": per_split[f"{method}_mae"].mean(),
+                            "mae_sd": per_split[f"{method}_mae"].std(ddof=1)})
+        pd.DataFrame(rebuilt).to_csv(directory / f"{name}_oof_summary.csv", index=False)
     if args.with_external_labels:
         from fetch_data import digest
         sources = json.loads((ROOT / "configs/data_sources.json").read_text())

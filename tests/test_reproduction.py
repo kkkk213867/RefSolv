@@ -69,6 +69,13 @@ def test_saved_records_and_error_budget():
     assert result["validation_decisions_verified"] == 20
 
 
+def test_principal_oof_archives_match_splits_and_frozen_comparators():
+    from verify_oof_results import verify_saved
+    result = verify_saved()
+    assert result["oof_split_records_verified"] == 10
+    assert result["solvgnn_extended_folds_verified"] == 17
+
+
 def test_published_predictions_do_not_redistribute_measurements():
     forbidden = {"target_dg_kcal_mol", "anchor_dg_kcal_mol", "y_true", "experimental", "solute", "solvent", "record_name"}
     for path in (ROOT / "results/predictions").rglob("*.csv.gz"):

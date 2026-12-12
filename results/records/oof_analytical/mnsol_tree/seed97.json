@@ -1,0 +1,200 @@
+{
+  "fit_fold_model_choices": [
+    {
+      "fold": 0,
+      "inner_scores": {
+        "catboost": 0.4656593186420935,
+        "ensemble_all_trees": 0.3867947025515758,
+        "ensemble_catboost_extra_trees": 0.402237313308992,
+        "extra_trees": 0.4191015626595207,
+        "hist_gradient": 0.4270857953679348,
+        "random_forest": 0.42132027143294665,
+        "ridge_10": 0.9283254448965087
+      },
+      "n_available": 1856,
+      "n_held_reference": 464,
+      "n_inner_train": 1615,
+      "n_inner_validation": 241,
+      "selected": "ensemble_all_trees"
+    },
+    {
+      "fold": 1,
+      "inner_scores": {
+        "catboost": 0.5313825633833096,
+        "ensemble_all_trees": 0.5168731534865515,
+        "ensemble_catboost_extra_trees": 0.48581420625392935,
+        "extra_trees": 0.5791199308701586,
+        "hist_gradient": 0.62086182232182,
+        "random_forest": 0.5718725468740079,
+        "ridge_10": 1.1674253705027426
+      },
+      "n_available": 1856,
+      "n_held_reference": 464,
+      "n_inner_train": 1600,
+      "n_inner_validation": 256,
+      "selected": "ensemble_catboost_extra_trees"
+    },
+    {
+      "fold": 2,
+      "inner_scores": {
+        "catboost": 0.9240715831611734,
+        "ensemble_all_trees": 0.8007333971397701,
+        "ensemble_catboost_extra_trees": 0.8794213203095382,
+        "extra_trees": 0.8850584541757973,
+        "hist_gradient": 0.6939629758576166,
+        "random_forest": 0.8389055769338811,
+        "ridge_10": 1.1350898784796613
+      },
+      "n_available": 1856,
+      "n_held_reference": 464,
+      "n_inner_train": 1589,
+      "n_inner_validation": 267,
+      "selected": "hist_gradient"
+    },
+    {
+      "fold": 3,
+      "inner_scores": {
+        "catboost": 0.4725979960993764,
+        "ensemble_all_trees": 0.3787100245790344,
+        "ensemble_catboost_extra_trees": 0.40549428246441566,
+        "extra_trees": 0.3970846118287377,
+        "hist_gradient": 0.3572466382537996,
+        "random_forest": 0.4122799561265518,
+        "ridge_10": 0.8948627827961003
+      },
+      "n_available": 1856,
+      "n_held_reference": 464,
+      "n_inner_train": 1623,
+      "n_inner_validation": 233,
+      "selected": "hist_gradient"
+    },
+    {
+      "fold": 4,
+      "inner_scores": {
+        "catboost": 1.0972722536567556,
+        "ensemble_all_trees": 1.4061285184428567,
+        "ensemble_catboost_extra_trees": 1.3826534192851787,
+        "extra_trees": 1.9242751919583427,
+        "hist_gradient": 1.5916241736351053,
+        "random_forest": 1.4718442216988357,
+        "ridge_10": 3.9109302271876634
+      },
+      "n_available": 1856,
+      "n_held_reference": 464,
+      "n_inner_train": 1414,
+      "n_inner_validation": 442,
+      "selected": "catboost"
+    }
+  ],
+  "metrics": {
+    "analytical_oof": {
+      "mae": 0.4599791371137565,
+      "rmse": 0.7591322145395628
+    },
+    "anchordelta": {
+      "mae": 0.20290729649358422,
+      "rmse": 0.33593130747628663
+    }
+  },
+  "n_assisted": 163,
+  "n_test": 166,
+  "outer_target_model_family": "hist_gradient",
+  "prediction_sha256": "4fe701dd69a3bdfdf1d2bf164b638e65f89a65297255baaa82d2ddde9f85c06b",
+  "protocol": "nested five-fold reference cross-fitting with held-fold-excluded model-family selection",
+  "scope": "reference-assisted test queries",
+  "seed": 97,
+  "selected_aggregation_blend": {
+    "aggregation": "median",
+    "blend": 0.5,
+    "eligible_rows": 346,
+    "validation_rmse": 1.0922436063162355
+  },
+  "source_sha256": "65a4d677fd58efbec00457772dcc9c1e3ec011daf42eae87f1ca219fbdc11467",
+  "train_fold_model_choices": [
+    {
+      "fold": 0,
+      "inner_scores": {
+        "catboost": 2.2786202135414695,
+        "ensemble_all_trees": 2.2195733508068267,
+        "ensemble_catboost_extra_trees": 2.1920114237311275,
+        "extra_trees": 2.183132157886146,
+        "hist_gradient": 2.3731226664056666,
+        "random_forest": 2.2169222435739613,
+        "ridge_10": 2.393278861710748
+      },
+      "n_available": 1576,
+      "n_held_reference": 394,
+      "n_inner_train": 852,
+      "n_inner_validation": 724,
+      "selected": "extra_trees"
+    },
+    {
+      "fold": 1,
+      "inner_scores": {
+        "catboost": 0.6316994977102159,
+        "ensemble_all_trees": 0.5228652824759112,
+        "ensemble_catboost_extra_trees": 0.5500196298713882,
+        "extra_trees": 0.5486692043436504,
+        "hist_gradient": 0.539297346495287,
+        "random_forest": 0.5395111710563747,
+        "ridge_10": 0.986285235677662
+      },
+      "n_available": 1576,
+      "n_held_reference": 394,
+      "n_inner_train": 1418,
+      "n_inner_validation": 158,
+      "selected": "ensemble_all_trees"
+    },
+    {
+      "fold": 2,
+      "inner_scores": {
+        "catboost": 2.6474320112880565,
+        "ensemble_all_trees": 2.7274999999709486,
+        "ensemble_catboost_extra_trees": 2.6404191401500596,
+        "extra_trees": 2.6694191801962868,
+        "hist_gradient": 2.8900084626072156,
+        "random_forest": 2.884918990150627,
+        "ridge_10": 3.434636779593408
+      },
+      "n_available": 1576,
+      "n_held_reference": 394,
+      "n_inner_train": 1159,
+      "n_inner_validation": 417,
+      "selected": "ensemble_catboost_extra_trees"
+    },
+    {
+      "fold": 3,
+      "inner_scores": {
+        "catboost": 0.6940861335813037,
+        "ensemble_all_trees": 0.5897214583899796,
+        "ensemble_catboost_extra_trees": 0.5904326625715209,
+        "extra_trees": 0.5522836792644159,
+        "hist_gradient": 0.6617696525713331,
+        "random_forest": 0.6082384213639059,
+        "ridge_10": 1.2490510789595375
+      },
+      "n_available": 1576,
+      "n_held_reference": 394,
+      "n_inner_train": 1375,
+      "n_inner_validation": 201,
+      "selected": "extra_trees"
+    },
+    {
+      "fold": 4,
+      "inner_scores": {
+        "catboost": 2.8396654200720124,
+        "ensemble_all_trees": 2.7054364677597165,
+        "ensemble_catboost_extra_trees": 2.7305149563195457,
+        "extra_trees": 2.6831730711711814,
+        "hist_gradient": 2.59689719772271,
+        "random_forest": 2.854515625542103,
+        "ridge_10": 3.110610036262855
+      },
+      "n_available": 1576,
+      "n_held_reference": 394,
+      "n_inner_train": 1100,
+      "n_inner_validation": 476,
+      "selected": "hist_gradient"
+    }
+  ]
+}

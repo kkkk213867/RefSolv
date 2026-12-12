@@ -48,6 +48,18 @@ fixed equal-weight ensembles. Exact settings and frozen choices are in code and
 `results/records/`. Five-split means use equal split weights; standard deviations
 are sample standard deviations. Shared observations across splits remain shared.
 
+The paper's principal analytical comparator replaces training-set-internal
+reference predictions with nested five-fold out-of-fold (OOF) predictions. A
+held reference is omitted from both its fold's model fitting and its internal
+solvent-group model-family selection. The outer validation set selects mean or
+median residual aggregation and a blend weight. The procedure is repeated for
+the final training-plus-validation reference pool while the original outer
+target predictions and test queries stay fixed. Its mean assisted RMSE is
+0.590991. The `analytic_transport` row in the older matched-comparison tables
+uses in-sample reference predictions (mean RMSE 0.581447) and is a historical
+diagnostic. The principal OOF records, label-free predictions and tables are
+under `results/{records,predictions,tables}/oof_analytical/`.
+
 ### Absolute-only refit and cluster interval
 
 `run_mnsol_endpoint.py` retains the original five solvent splits and four method
@@ -82,10 +94,17 @@ batch size 50, and zero weight decay. Validation MAE drives a plateau scheduler
 standardized using each fitting stage. Test targets are masked during graph
 training. A fresh train-plus-validation fit runs for best zero-based epoch + 1.
 
-The three relevant outputs are SolvGNN alone, full analytical reference
-correction, and a validation-selected safeguarded correction. Only deterministic
-V3 records are retained in the primary SolvGNN comparison. Graph compatibility
-shims are process-local; upstream files remain unchanged.
+The paper's three principal outputs are SolvGNN alone, AnchorDelta on the same
+assisted rows, and OOF-reference-based analytical correction. For each outer
+split, five reference folds on training records support validation selection;
+another five on training-plus-validation records support final test inference.
+Each fold selects its epoch without using the held reference labels. Validation
+then selects aggregation and blend. Seventeen of the 50 fold fits required
+extension beyond 250 epochs; all ultimately stopped by validation patience.
+The corrected SolvGNN mean RMSE is 0.561245. The older full and safeguarded
+corrections in `solvgnn_deterministic_v3_*` tables use in-sample reference
+predictions and are historical diagnostics (safeguarded mean RMSE 0.509786).
+Graph compatibility shims are process-local; upstream files remain unchanged.
 
 ## External datasets
 
@@ -93,7 +112,7 @@ shims are process-local; upstream files remain unchanged.
 | :--- | :--- | :--- |
 | Solv@TUM | 455 fixed target queries in carbon tetrachloride, chloroform, and hexadecane; 273 have any reference and 173 have at least three distinct reference solvents | Fit target-specific models on CombiSolv-Exp with external-solute separation. Non-target solvent measurements provide references. The archived prediction stage freezes outputs before the scoring join. This is a fixed external evaluation following method development, not a newly recruited prospective blind study. |
 | dGsolvDB1 | 1,682 assisted records after source and exact-pair exclusions; 318 solutes and 30 target solvents | Fit on MNSol. Exclude CompSol/FreeSolv/Minnesota sources and exact canonical MNSol pairs. References are query-specific declared measurements; other queried records can supply references. The setting differs from MNSol's training-reference-only evaluation. |
-| CompSol | 3,548 processed records selected from CombiSolv-Exp; seeds `71,97,113,131,149` | Solvent-group evaluation and validation-only reference choices; compare with a validation-selected strong structural base. |
+| CompSol | 3,548 processed records selected from CombiSolv-Exp; seeds `71,97,113,131,149` | Solvent-group evaluation of a reference-assisted CatBoost difference pipeline against an independently validation-selected structure-only pipeline on matched eligible rows. |
 
 Solv@TUM uses seeds `11,22,33,44,55`, 300-tree matched models, and fixed reference
 aggregation (median for carbon tetrachloride, mean for the other targets).
@@ -101,6 +120,11 @@ dGsolvDB1 uses those five seeds, 500 ExtraTrees, a learned blend weight of 0.75,
 and unblended mean analytical correction. Per-source and descriptor-distance
 analyses compare the same query rows. Confidence intervals resample solute
 clusters 10,000 times. No external test-label-fitted selector is used.
+The available record establishes 0.75 as a fixed implementation weight, not as a
+value demonstrably selected on MNSol validation before external-result inspection.
+Equal-weight sensitivity at 0.25, 0.50, 0.75 and 1.00 is archived in
+`results/tables/matched_comparisons/dgsolvdb1_weight_sensitivity.csv`; analytical
+correction has lower ensemble RMSE at each nonzero matched weight.
 
 `splits/dgsolvdb1_clusters.csv` fixes opaque solute-cluster identifiers in the
 original canonical-name order. This keeps bootstrap draws stable when a later

@@ -1,0 +1,31 @@
+{
+  "metrics": {
+    "analytical_oof": {
+      "mae": 0.35251891144852465,
+      "rmse": 0.5130977435352441
+    },
+    "anchordelta": {
+      "mae": 0.19460346896075129,
+      "rmse": 0.33521308631239666
+    },
+    "solvgnn_base": {
+      "mae": 0.3577205886965444,
+      "rmse": 0.5126412506456358
+    }
+  },
+  "n_assisted": 236,
+  "n_reference_fit": 2248,
+  "n_reference_train": 2143,
+  "n_test": 238,
+  "prediction_sha256": "e4aab1e67a691764bc7f4e9146ae49d283bd74821467428ef616e5184c337bdc",
+  "protocol": "five-fold reference cross-fitting with held-fold-excluded epoch selection and validation-selected analytical blend",
+  "scope": "reference-assisted test queries",
+  "seed": 131,
+  "selected_aggregation_blend": {
+    "aggregation": "mean",
+    "blend": 0.25,
+    "eligible_rows": 101,
+    "validation_rmse": 0.35033788114103387
+  },
+  "source_sha256": "65a4d677fd58efbec00457772dcc9c1e3ec011daf42eae87f1ca219fbdc11467"
+}

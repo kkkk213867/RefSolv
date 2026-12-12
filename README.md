@@ -22,6 +22,7 @@ source .venv/bin/activate
 python -m pip install -r requirements.txt
 python -m pytest tests -q
 python scripts/verify_results.py
+python scripts/verify_oof_results.py
 ```
 
 On Windows, activate with `.venv\Scripts\activate`. The main training supervisor
@@ -34,6 +35,7 @@ Read [the dataset terms and provenance](docs/DATA.md) before fetching sources:
 python scripts/fetch_data.py --dataset all --audit-only
 python scripts/fetch_data.py --dataset all --accept-source-terms
 python scripts/verify_results.py --with-labels
+python scripts/verify_oof_results.py --with-labels
 python scripts/verify_external_results.py
 python scripts/rebuild_tables.py --with-external-labels
 python scripts/analyze_error_budget.py
@@ -67,8 +69,8 @@ splits. External values below score ensemble predictions on assisted queries.
 
 | Dataset and scope | Direct conditional | AnchorDelta | Paired difference | Analytical correction |
 | :--- | :---: | :---: | :---: | :---: |
-| MNSol, matched-information comparison | 0.5402 | 0.3616 | 0.3685 | 0.5814 |
-| MNSol, absolute-only refit | 0.4222 | 0.3438 | 0.3476 | 0.4570 |
+| MNSol, matched-information comparison | 0.5402 | 0.3616 | 0.3685 | **0.5910 (OOF)** |
+| MNSol, absolute-only refit | 0.4222 | 0.3438 | 0.3476 | 0.4570 (original protocol) |
 | Solv@TUM, any available reference | 1.1170 | 0.5906 | 0.5347 | 0.7897 |
 | dGsolvDB1, declared references | — | 1.7336 | — | 1.3594 |
 
@@ -79,6 +81,18 @@ improvement over Direct is 33.1% under the original protocol and 18.6% in the
 absolute-only refit; paired solute-cluster 95% intervals are 27.1–39.1% and
 10.4–25.6%, respectively. The strict refit favors AnchorDelta in four of five
 solvent partitions.
+
+The principal MNSol analytical correction uses nested five-fold out-of-fold
+(OOF) reference predictions. Each held reference is excluded from fitting and
+fold-specific model-family selection. Outer validation queries select aggregation
+and blending. Its five-split mean RMSE is **0.5910** on the same assisted rows as
+the other MNSol methods. The earlier **0.5814** correction used training-set-internal
+reference predictions and is retained only as a historical diagnostic. The
+principal SolvGNN comparison also uses OOF references: uncorrected and
+OOF-corrected mean RMSEs are 0.5391 and 0.5612. The older 0.5098 safeguarded
+SolvGNN correction is a historical in-sample diagnostic. See the
+[OOF evidence tables](results/tables/oof_analytical/README.md) and
+[protocol definitions](docs/PROTOCOLS.md).
 
 The exact unrounded values, full-test fallback scores, standard deviations,
 per-split results, and external strata are under `results/`. Read the

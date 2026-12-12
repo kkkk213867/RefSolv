@@ -5,6 +5,15 @@ tables. `records/` contains matched-estimator configurations, frozen validation
 choices, and evaluation metrics. `predictions/` contains deterministic-gzip CSVs
 of model outputs with row identifiers and eligibility flags.
 
+The manuscript's principal MNSol and SolvGNN analytical comparisons are under
+`tables/oof_analytical/`, `records/oof_analytical/`, and
+`predictions/oof_analytical/`. Their reference predictions are out of fold.
+Older `matched_comparisons/mnsol_*` and `solvgnn_deterministic_v3_*` tables
+retain in-sample analytical diagnostics, marked by the
+`reference_prediction_protocol` field. These older analytical rows are not the
+principal paper comparators. Run `python scripts/verify_oof_results.py` to check
+the current archives, or add `--with-labels` after obtaining the source data.
+
 Experimental labels, reference values, molecular structures, free-text record
 names, private filesystem paths, and training checkpoints are not included in
 the prediction archives. Obtain source data using `scripts/fetch_data.py` and

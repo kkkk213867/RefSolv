@@ -17,21 +17,25 @@ This requires no training and no dataset access:
 ```bash
 python -m pytest tests -q
 python scripts/verify_results.py
+python scripts/verify_oof_results.py
 python scripts/rebuild_tables.py
 ```
 
 The first command verifies split/reference isolation, stored selection decisions,
 measurement-free prediction archives, device rejection, timeout, and resume. The
-second recalculates MNSol summary statistics from individual result records and
-checks the empirical error-budget identity. A release checksum manifest covers
-the committed files. `rebuild_tables.py` writes newly generated tables into
-`runs/rebuilt_tables/`.
+second checks the original matched-information records and empirical error-budget
+identity. The third checks the paper's out-of-fold (OOF) analytical records,
+prediction-only archives, row alignment and aggregation. A release checksum
+manifest covers the committed files. `rebuild_tables.py` writes regenerated
+tables into `runs/rebuilt_tables/` and marks the original analytical table as
+historical.
 
 After obtaining the source data under their terms:
 
 ```bash
 python scripts/fetch_data.py --dataset all --accept-source-terms
 python scripts/verify_results.py --with-labels
+python scripts/verify_oof_results.py --with-labels
 python scripts/verify_external_results.py
 python scripts/rebuild_tables.py --with-external-labels
 python scripts/analyze_error_budget.py
@@ -40,8 +44,10 @@ python scripts/analyze_mnsol_endpoints.py
 python scripts/safe_run.py --threads 4 --timeout 600 -- analyze_external_domains.py --run-tag archived_external_analysis --bootstrap-samples 10000
 ```
 
-These commands reconstruct labels locally and score frozen predictions. The
-external analysis uses archived dGsolvDB1 predictions, predefined descriptor
+These commands reconstruct labels locally and score frozen predictions. The OOF
+verifier independently recomputes five tree and five SolvGNN split scores for
+every archived method on the same reference-assisted rows. The external
+analysis uses archived dGsolvDB1 predictions, predefined descriptor
 strata, and solute-cluster bootstrap. `analyze_error_budget.py` reconstructs all
 four cohort rows of the error decomposition directly from predictions and source
 labels. It checks the reconstructed values against the archived table.
@@ -70,6 +76,22 @@ fit. Completed predictions are reused after their hash is verified. A changed
 configuration is rejected. For an interrupted fit before validation is complete,
 that unfinished fitting stage is rerun; tree estimators are not checkpointed
 mid-tree. SolvGNN has epoch-level checkpoints.
+
+The manuscript's principal tree-model analytical comparator has a separate
+five-fold OOF reference fit and validation re-selection. After the matched
+MNSol suite, audit one bounded task and test its stop/resume behavior:
+
+```bash
+python scripts/safe_run.py --threads 4 --timeout 60 --audit-only -- run_mnsol_oof.py --seed 47 --run-tag seed47_reproduced
+python scripts/safe_run.py --threads 4 --timeout 1200 -- run_mnsol_oof.py --seed 47 --run-tag seed47_reproduced --fault-after-first-fold
+# The injected exit code is 42; the next call reuses the completed fold.
+python scripts/safe_run.py --threads 4 --timeout 1200 -- run_mnsol_oof.py --seed 47 --run-tag seed47_reproduced
+```
+
+`runs/oof_analytical/mnsol_tree/seed47_reproduced/metrics.json` records the fold
+choices, validation decision, and assisted-query scores. Repeat with the four
+remaining registered seeds only after the single task completes. The released
+OOF prediction archive is verified independently by `verify_oof_results.py`.
 
 ## Absolute-endpoint consistency check
 
@@ -116,6 +138,25 @@ only. It skips the published pretrained checkpoint. Every upstream file is
 checked against its Git blob ID. Training and scoring are CPU-only. Checkpoints
 and graphs stay below this checkout. Selection/final-fit losses and best epochs
 are recorded. Large generated checkpoints are not committed.
+
+The principal SolvGNN analytical comparator uses fold-excluded reference
+predictions. The existing SolvGNN suite above supplies the outer-model weights
+and target predictions. Recover each validation-target prediction with
+`run_solvgnn_validation_base.py`, then run
+`run_solvgnn_oof_fold.py --seed SEED --stage train|fit --fold 0..4` through
+`safe_run.py`. Each fold excludes the held reference from model fitting and
+epoch selection. Its selection and final-fit checkpoints resume after a timeout.
+Begin with one `--smoke` fold, inject `--fault-after-epoch-zero`, resume it,
+and inspect its resources before running the 50 formal folds. Formal folds use
+250 epochs and patience 100. `audit_solvgnn_convergence.py` identifies folds
+that reached the cap. Extend only those folds with
+`run_solvgnn_oof_extended.py` (1000 epochs, patience 150), then call
+`aggregate_solvgnn_converged.py`. This aggregation requires every original
+fold and every flagged extension to pass its convergence and checksum checks.
+Use a finite timeout for every call and run folds serially unless a fresh
+resource audit supports parallel execution. The frozen output of the original
+50-fold run, including the 17 extended-fold records, is released under
+`results/tables/oof_analytical/` and can be re-scored without retraining.
 
 ## 4. Train the external comparisons
 
